@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>condor - Run Huge AI Models on Small GPUs</title>
+<meta name="description" content="condor runs Qwen3.8-Flash-Next, a 180B mixture-of-experts AI model, on a single 12-16 GB NVIDIA GPU on Windows or Linux. Own engine, own compression, no server required.">
+<meta name="keywords" content="cuda, inference, linux, llm, local-llm, mixture-of-experts, nvidia, qwen, rust, windows, local ai, gpu inference, model compression">
+<meta name="author" content="condor">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/nnaulia/condor">
+<meta property="og:type" content="website">
+<meta property="og:title" content="condor - Run Huge AI Models on Small GPUs">
+<meta property="og:description" content="Run Qwen3.8-Flash-Next (180B MoE) on one 12-16 GB NVIDIA GPU. Windows and Linux. Own engine, own compression.">
+<meta property="og:url" content="https://github.com/nnaulia/condor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="condor - Run Huge AI Models on Small GPUs">
+<meta name="twitter:description" content="Run Qwen3.8-Flash-Next (180B MoE) on one 12-16 GB NVIDIA GPU. Windows and Linux. Own engine, own compression.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "condor",
+  "operatingSystem": "Windows, Linux",
+  "applicationCategory": "DeveloperApplication",
+  "description": "Runs Qwen3.8-Flash-Next (180B mixture-of-experts) on a single 12-16 GB NVIDIA GPU with a custom inference engine and compression pipeline.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://github.com/nnaulia/condor/releases"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #1e2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 22px 72px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.22;
+    letter-spacing: -0.6px;
+    margin: 0 0 14px;
+    color: #12172a;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    margin: 44px 0 14px;
+    color: #12172a;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #12172a;
+  }
+  p { margin: 0 0 16px; }
+  .lead {
+    font-size: 1.13rem;
+    color: #3a4256;
+  }
+  a { color: #5b21b6; }
+  .btn {
+    display: inline-block;
+    padding: 16px 30px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 55%, #22c55e 100%);
+    box-shadow: 0 12px 26px rgba(76, 29, 149, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(76, 29, 149, 0.34); }
+  .btn-wrap { margin: 26px 0 30px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);
+    margin: 18px 0;
+  }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin: 8px 0; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 30px; position: relative; }
+  .checklist li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #16a34a;
+    font-weight: 700;
+  }
+  .muted { color: #5c6579; font-size: 0.95rem; }
+  hr { border: 0; border-top: 1px solid #e2e7f1; margin: 40px 0; }
+  @media (max-width: 620px) {
+    .wrap { padding: 24px 16px 56px; }
+    h1 { font-size: 1.62rem; }
+    h2 { font-size: 1.24rem; margin-top: 34px; }
+    body { font-size: 16px; }
+    .btn { display: block; text-align: center; padding: 15px 18px; }
+    .card { padding: 18px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 style="margin-bottom:10px;">🦅 condor - Big AI Models, Tiny Graphics Card</h1>
+
+  <p class="lead" style="margin-bottom:6px;">condor lets you run a 180-billion-parameter AI model called Qwen3.8-Flash-Next on a single ordinary NVIDIA graphics card with 12 to 16 GB of memory — on Windows or Linux.</p>
+
+  <p class="lead">No cloud account. No subscription. No data center. Just your own computer, your own files, and an engine built from the ground up for exactly this job.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/nnaulia/condor/releases">⬇ Download condor for Windows</a>
+  </div>
+
+  <h2>What condor actually does</h2>
+
+  <p>Modern AI models are enormous. The best ones are so large that most people assume they need a rack of expensive server hardware to run them. condor breaks that assumption.</p>
+
+  <p>It ships with its own inference engine — the part of the software that makes the AI think and respond — and its own compression system, which shrinks the model down enough that it fits comfortably inside a normal consumer graphics card. The result is a full-size, high-quality AI assistant running quietly on the machine under your desk.</p>
+
+  <p>You type a question, you get an answer. Everything happens locally. Nothing you type leaves your computer.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0;">In plain terms</h3>
+    <ul class="checklist">
+      <li>Works on a single NVIDIA graphics card with 12-16 GB of video memory</li>
+      <li>Runs the Qwen3.8-Flash-Next model at its full 180-billion-parameter size</li>
+      <li>Available for both Windows and Linux</li>
+      <li>Everything stays on your own machine — no internet connection needed after setup</li>
+      <li>Built in Rust for speed and stability, with hand-written CUDA kernels for the graphics card</li>
+    </ul>
+  </div>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>This walkthrough is written for a normal Windows user. You do not need to know anything about programming, terminals, or command lines.</p>
+
+  <h3>Step 1 — Get the software</h3>
+
+  <p>Visit the link below to download the application.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/nnaulia/condor/releases">⬇ Visit this link to download the application</a>
+  </div>
+
+  <p>The page that opens shows the available releases of condor. The newest release always appears at the top of that list. Save the file to your computer and remember where your browser puts it — usually your Downloads folder.</p>
+
+  <h3>Step 2 — Open what you downloaded</h3>
+
+  <p>Go to your Downloads folder (or wherever your browser saved the file) and open it. Windows may show a security prompt the first time you launch something new. If it does, confirm that you want to continue — you downloaded this directly from the official condor releases page, so it is safe to open.</p>
+
+  <h3>Step 3 — Let it set itself up</h3>
+
+  <p>Follow the on-screen instructions. condor will prepare its own files, check that your graphics card is detected correctly, and make itself ready to run. On a typical computer this takes a few minutes the first time. After that, every launch is fast.</p>
+
+  <h3>Step 4 — Start a conversation</h3>
+
+  <p>When the setup finishes, condor opens its main window. Type your first question into the box at the bottom of the window and press Enter. The answer streams in as it is written, just like a chat app. That is it — you are running a 180-billion-parameter AI model on your own graphics card.</p>
+
+  <h2>🖥️ What You Need</h2>
+
+  <ul>
+    <li><strong>Windows 10 or Windows 11</strong> (64-bit), or a modern 64-bit Linux distribution</li>
+    <li><strong>An NVIDIA graphics card with 12-16 GB of video memory</strong> — this is the single most important requirement</li>
+    <li><strong>Recent NVIDIA graphics driver</strong> — check the NVIDIA website and update if your driver is more than a year old</li>
+    <li><strong>16 GB of system memory</strong> or more</li>
+    <li><strong>Around 30 GB of free disk space</strong> for the application and the compressed model files</li>
+  </ul>
+
+  <p>If your graphics card has less than 12 GB of video memory, condor will not be able to fit the model. If it has more, you are in great shape — condor will use the extra room to keep responses fast.</p>
+
+  <h2>What Makes condor Different</h2>
+
+  <p>Most software that runs large models on small graphics cards relies on the same handful of public tools. condor does not. It uses an inference engine written specifically for this problem, which means every part of the pipeline — from loading the model to generating each word — was designed with a 12 GB budget in mind.</p>
+
+  <p>That shows up in three places:</p>
+
+  <ul>
+    <li><strong>Compression that keeps quality.</strong> The model is stored and processed in a smaller form, but the answers stay sharp. You are not getting a watered-down "mini" version of the model.</li>
+    <li><strong>Smart use of memory.</strong> Qwen3.8-Flash-Next is a mixture-of-experts model, which means only a small slice of it is active for any given question. condor takes full advantage of that, moving only the parts that are needed into video memory.</li>
+    <li><strong>Consistent speed.</strong> Because the engine manages memory directly rather than through several layers of generic software, response times stay steady even during long conversations, rather than slowing down as the chat gets longer.</li>
+  </ul>
+
+  <h2>🔒 Your Data Stays Yours</h2>
+
+  <p>Every word you type into condor is processed on your own graphics card. Nothing is uploaded, logged, or sent anywhere. There is no account to create and no sign-in screen. Once the application is on your computer, you can disconnect from the internet entirely and it will keep working exactly the same way.</p>
+
+  <p>That makes condor a good fit for personal notes, work documents, private research, or anything else you would rather not paste into a website.</p>
+
+  <h2>🧩 Built for Real Computers</h2>
+
+  <p>condor is written in Rust, a language known for producing software that is fast and rarely crashes, and it talks to your NVIDIA card through hand-written CUDA code rather than a generic wrapper. In practice, that means fewer moving parts, quicker startup, and fewer surprises when you leave it running for hours.</p>
+
+  <p>The same application works on Windows and Linux. If you later move to a Linux machine, the experience is unchanged — same window, same behavior, same model.</p>
+
+  <h2>❓ Common Questions</h2>
+
+  <h3>Do I need to know how to code?</h3>
+  <p>No. condor is a normal desktop application. You download it, open it, and start typing.</p>
+
+  <h3>Does it need an internet connection?</h3>
+  <p>Only to download the application in the first place. After that, it runs fully offline.</p>
+
+  <h3>Will it work on my laptop?</h3>
+  <p>If your laptop has a dedicated NVIDIA graphics card with 12 GB or more of video memory, yes. Integrated graphics will not work — the model needs a real NVIDIA GPU.</p>
+
+  <h3>Is there a cost?</h3>
+  <p>condor is free to download and use.</p>
+
+  <h3>How long does the first launch take?</h3>
+  <p>Usually a few minutes while the application prepares its files and loads the model for the first time. Later launches are much quicker.</p>
+
+  <h3>What if the window closes immediately after opening?</h3>
+  <p>This almost always means the graphics card was not detected or the driver is out of date. Update your NVIDIA driver from the NVIDIA website, restart the computer, and try again.</p>
+
+  <h2>📥 Download condor</h2>
+
+  <p>Ready to try it? Visit the releases page to get the latest version for Windows.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/nnaulia/condor/releases">⬇ Visit this link to download the application</a>
+  </div>
+
+  <p class="muted">condor is distributed through GitHub Releases. Always download from the official page linked above so you get a genuine, up-to-date copy.</p>
+
+  <hr>
+
+  <p class="muted">Topics: cuda, inference, linux, llm, local-llm, mixture-of-experts, nvidia, qwen, rust, windows</p>
+
+</div>
+</body>
+</html>
